@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="FILMBOX — filmes katalógus">
+  <title>FILMBOX — Filmek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="header">
+    <a class="logo" href="#" aria-label="FILMBOX főoldal"><span class="logo-icon">F</span><span>FILM<span class="logo-accent">BOX</span></span></a>
+    <div class="header-right"><span class="status-dot"></span><span>FILMKATALÓGUS</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="overline"><span class="overline-line"></span> A KÖVETKEZŐ KEDVENC FILMED</div>
+        <h1>Merülj el<br><span>a történetekben.</span></h1>
+        <p>Válassz a katalógusból, és indítsd el a lejátszást.</p>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="search" type="search" placeholder="Keress filmcímet..." autocomplete="off">
+          <kbd>⌕</kbd>
+        </label>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-ring ring-a"></div><div class="art-ring ring-b"></div>
+        <div class="art-orb"><span>▶</span></div>
+        <div class="art-caption">YOUR NEXT<br><b>MOVIE NIGHT</b></div>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <div class="catalog-heading">
+        <div><div class="section-kicker">VÁLOGATÁS</div><h2>Filmek <span class="heading-dot">.</span></h2></div>
+        <div class="catalog-meta"><span id="count">Betöltés…</span><span class="meta-separator"></span><span>FRISSÜLŐ KATALÓGUS</span></div>
+      </div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <div id="empty" class="empty" hidden><span class="empty-icon">⌕</span><h3>Nincs találat</h3><p>Próbálj másik keresőkifejezést.</p></div>
+      <div id="error" class="notice" hidden>Nem sikerült betölteni a filmek listáját. Ellenőrizd, hogy a <code>films.json</code> fájl is felkerült-e a GitHubra.</div>
+    </section>
+  </main>
+
+  <footer><a class="logo footer-logo" href="#"><span class="logo-icon">F</span><span>FILM<span class="logo-accent">BOX</span></span></a><span>EGYSZERŰEN. FILMEK.</span><span>© FILMBOX</span></footer>
+
+  <dialog id="player-dialog" class="player-dialog">
+    <div class="player-top">
+      <div><div class="section-kicker">MOST JÁTSZÓDIK</div><h2 id="player-title">Film címe</h2></div>
+      <button id="close-player" class="close" aria-label="Lejátszó bezárása">×</button>
+    </div>
+    <div class="player-wrap"><iframe id="player" title="Videólejátszó" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="no-referrer"></iframe></div>
+    <p class="player-note">A videó külső szolgáltatóról töltődik be. Ha nem indul el, a szolgáltató korlátozhatja a beágyazást vagy a link már nem érvényes.</p>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
